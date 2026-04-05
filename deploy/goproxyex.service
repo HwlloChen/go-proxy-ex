@@ -1,0 +1,30 @@
+[Unit]
+Description=Go Proxy Ex Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# Change User / Group / WorkingDirectory / ExecStart if you install
+# the binary in a different location or want to run as a dedicated user.
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/goproxyex
+ExecStart=/opt/goproxyex/goproxyex --listen :8888 --read-header-timeout 15s
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+
+# stdout/stderr go to journald
+StandardOutput=journal
+StandardError=journal
+
+# Example:
+# ExecStart=/opt/goproxyex/goproxyex --listen 127.0.0.1:9000
+NoNewPrivileges=true
+PrivateTmp=true
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
