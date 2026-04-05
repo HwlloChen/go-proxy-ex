@@ -30,7 +30,7 @@ func main() {
 	}
 
 	log.Printf(
-		"starting build_time=%s git_commit=%s listen_addr=%s read_header_timeout=%s",
+		"Go Proxy Ex starting\n  Build Time         : %s\n  Git Commit         : %s\n  Listen Address     : %s\n  Read Header Timeout: %s",
 		buildMetadataValue(BuildTime),
 		buildMetadataValue(GitCommit),
 		httpServer.Addr,

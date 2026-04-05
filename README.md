@@ -52,6 +52,12 @@ https://proxy.example.moe/https://wikipedia.org/
 go build -o goproxyex .
 ```
 
+如果希望在二进制中内嵌编译时间和 git commit，可使用：
+
+```bash
+go build -ldflags "-X 'main.BuildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)' -X 'main.GitCommit=$(git rev-parse --short HEAD)'" -o goproxyex .
+```
+
 直接运行：
 
 ```bash
@@ -63,6 +69,19 @@ go build -o goproxyex .
 ```bash
 ./goproxyex --listen 127.0.0.1:8888 --read-header-timeout 15s
 ```
+
+如果希望一键编译并打包发布文件，可使用：
+
+```bash
+./build.sh
+```
+
+该脚本会：
+
+- 自动注入编译时间和 git commit
+- 生成可执行文件 `goproxyex`
+- 复制 `README.md`、`LICENSE`、`deploy/`
+- 打包为 `dist/go-proxy-ex_时间.tar.gz`
 
 ### 部署
 
@@ -179,6 +198,12 @@ Build:
 go build -o goproxyex .
 ```
 
+To embed build time and git commit into the binary, use:
+
+```bash
+go build -ldflags "-X 'main.BuildTime=$(date -u +%Y-%m-%dT%H:%M:%SZ)' -X 'main.GitCommit=$(git rev-parse --short HEAD)'" -o goproxyex .
+```
+
 Run:
 
 ```bash
@@ -190,6 +215,19 @@ You can also customize the listen address and read-header timeout:
 ```bash
 ./goproxyex --listen 127.0.0.1:8888 --read-header-timeout 15s
 ```
+
+To build and package a release bundle in one step, run:
+
+```bash
+./build.sh
+```
+
+The script will:
+
+- embed build time and git commit automatically
+- build the `goproxyex` binary
+- copy `README.md`, `LICENSE`, and `deploy/`
+- create a package like `dist/go-proxy-ex_YYYYMMDDTHHMMSSZ.tar.gz`
 
 ### Deployment
 
